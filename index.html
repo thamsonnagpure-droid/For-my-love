@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My LOVE ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e8b, #ff9a9e);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    background: rgba(0,0,0,0.3);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.4);
+    max-width: 90%;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.3rem;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.buttons { margin-top: 30px; }
+
+button {
+    padding: 12px 26px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yes { background: #00ffb3; color: black; margin-right: 15px; }
+#no  { background: #ff1744; color: white; position: absolute; }
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to   { text-shadow: 0 0 30px #ffdde1; }
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Fireworks particles */
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Big Love Text */
+.love-text {
+    font-size: 3rem;
+    font-weight: bold;
+    animation: pulse 1.5s infinite alternate, glow 2s infinite alternate;
+}
+@keyframes pulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic background music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1c7bba8b9f.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>My Love ❤️</h1>
+
+    <p>
+        kuch log zindagi mein muskaan ban kar aate hain,<br>
+        aur tum meri har muskaan ki wajah ho ✨
+    </p>
+
+    <p>
+        Jab dil sahi jagah ruk jaaye,<br>
+        toh poori duniya khoobsurat lagti hai 🎬💫
+    </p>
+
+    <p>
+        Tumhare saath ehsaas hota hai —<br>
+        pyaar dikhaya nahi jaata,<br>
+        mehsoos kiya jaata hai 💕
+    </p>
+
+    <h2>Baby, will you be my Valentine? 🌹</h2>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">YES 💖</button>
+        <button id="no" onmouseover="moveNo()">NO 🙈</button>
+    </div>
+</div>
+
+<script>
+function moveNo() {
+    const noBtn = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+      <div style="height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+        <div class="love-text">I LOVE YOU PRAGATI ❤️</div>
+        <p style="font-size:1.3rem;margin-top:15px;">
+          Aaj nahi, har din… bas tum 💖
+        </p>
+      </div>
+    `;
+    startFireworks();
+}
+
+function startFireworks() {
+    for (let i = 0; i < 160; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = "50%";
+        fw.style.top = "50%";
+        fw.style.setProperty("--x", (Math.random()*500 - 250) + "px");
+        fw.style.setProperty("--y", (Math.random()*500 - 250) + "px");
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 250);
+</script>
+
+</body>
+</html>
